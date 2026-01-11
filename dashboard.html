@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Aspen</title>
+  <link rel="icon" href="images/images.png" sizes="32x32" type="image/png">
+  <link rel="shortcut icon" href="images/images.png" type="image/png">
+  <link rel="stylesheet" href="css/backup.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 70px);
+      margin-top: 70px;
+    }
+
+    .dashboard-main {
+      padding: 2rem;
+      background: #0d1117;
+      color: #c9d1d9;
+    }
+
+    /* PFP Popup */
+    .profile-menu {
+      position: relative;
+      margin-left: auto;
+      /* Push to right */
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    .profile-placeholder {
+      width: 40px;
+      height: 40px;
+      background: #238636;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border: 2px solid #f0f6fc;
+      transition: transform 0.2s;
+    }
+
+    .profile-placeholder:hover {
+      transform: scale(1.05);
+    }
+
+    .popup-menu {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      width: 150px;
+      display: none;
+      /* Hidden by default */
+      z-index: 2000;
+      overflow: hidden;
+    }
+
+    .popup-menu.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .popup-menu a {
+      display: block;
+      padding: 10px 15px;
+      color: #c9d1d9;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .popup-menu a:hover {
+      background: #21262d;
+      color: #58a6ff;
+    }
+
+    .popup-menu a.logout {
+      border-top: 1px solid #30363d;
+      color: #f85149;
+    }
+
+    .popup-menu a.logout:hover {
+      background: rgba(248, 81, 73, 0.1);
+    }
+
+    /* Inventory Table */
+    .inventory-section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .inventory-section h2 {
+      margin-top: 0;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .inventory-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .inventory-table th,
+    .inventory-table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .inventory-table th {
+      color: #8b949e;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .inventory-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .inventory-table td:first-child {
+      color: #58a6ff;
+      font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Remove default side nav absolute positioning for dashboard layout */
+    .dashboard-side-nav {
+      background: #161b22;
+      border-right: 1px solid #30363d;
+      display: flex;
+      flex-direction: column;
+      padding-top: 1rem;
+    }
+
+    .dashboard-side-nav a {
+      padding: 12px 20px;
+      color: #c9d1d9;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dashboard-side-nav a:hover,
+    .dashboard-side-nav a.active {
+      background: #21262d;
+      border-left: 3px solid #58a6ff;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header with PFP -->
+  <header id="main-header">
+    <div class="logo-container">
+      <!-- Removed hamburger for dashboard, kept logo -->
+      <a href="index.html" class="brand-link"
+        style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+        <img src="images/images.png" alt="Aspen Logo" id="logo">
+        <span class="site-title">ASPEN</span>
+      </a>
+    </div>
+
+    <div class="profile-menu" onclick="togglePopup()">
+      <div class="profile-placeholder">A</div>
+      <div class="popup-menu" id="popupMenu">
+        <a href="#">Account</a>
+        <a href="login.html" class="logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+    <aside class="dashboard-side-nav">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="index.html">View Site</a>
+    </aside>
+
+    <main class="dashboard-main">
+      <h1>Dashboard Overview</h1>
+
+      <div class="inventory-section">
+        <h2>Inventory: Services & Items</h2>
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Product Name</th>
+              <th>Status</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Appliances -->
+            <tr>
+              <td>Appliances</td>
+              <td>Hager Smoke / Heat Alarms</td>
+              <td>In Stock</td>
+              <td>45</td>
+            </tr>
+            <tr>
+              <td>Appliances</td>
+              <td>Hager LED Floodlights</td>
+              <td>In Stock</td>
+              <td>120</td>
+            </tr>
+            <tr>
+              <td>Appliances</td>
+              <td>Hager Motion Detection Sys</td>
+              <td>Low Stock</td>
+              <td>5</td>
+            </tr>
+            <!-- Tools -->
+            <tr>
+              <td>Tools</td>
+              <td>Energy Monitoring Systems</td>
+              <td>Pre-Order</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Tools</td>
+              <td>Heating Management Systems</td>
+              <td>In Stock</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Tools</td>
+              <td>Cable Trunking</td>
+              <td>In Stock</td>
+              <td>500m</td>
+            </tr>
+            <tr>
+              <td>Tools</td>
+              <td>Load Switches</td>
+              <td>In Stock</td>
+              <td>30</td>
+            </tr>
+            <!-- I/O -->
+            <tr>
+              <td>I/O Devices</td>
+              <td>USB / HDMI / LAN / AV Ports</td>
+              <td>In Stock</td>
+              <td>200</td>
+            </tr>
+            <tr>
+              <td>I/O Devices</td>
+              <td>Serial Connectors (RS-232)</td>
+              <td>Special Order</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>I/O Devices</td>
+              <td>Satellite Cables & LNBs</td>
+              <td>In Stock</td>
+              <td>60</td>
+            </tr>
+            <!-- Installation -->
+            <tr>
+              <td>Installation</td>
+              <td>Home Installation Service</td>
+              <td>Available</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>Installation</td>
+              <td>Industrial Installation</td>
+              <td>Waitlist</td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function togglePopup() {
+      const menu = document.getElementById('popupMenu');
+      menu.classList.toggle('active');
+    }
+
+    // Close popup when clicking outside
+    document.addEventListener('click', function (event) {
+      const profileMenu = document.querySelector('.profile-menu');
+      const popup = document.getElementById('popupMenu');
+      if (!profileMenu.contains(event.target)) {
+        popup.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+
+</html>
